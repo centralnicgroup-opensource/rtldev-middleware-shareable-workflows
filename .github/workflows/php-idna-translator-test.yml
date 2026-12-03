@@ -42,9 +42,13 @@ jobs:
           php-version: ${{ matrix.php-version }}
           coverage: xdebug
       - name: Install Dependencies::PHP${{ matrix.php-version }}
+        # The matrix runs PHPUnit only. Dev tools such as Psalm cap the PHP
+        # version they install on, and would block the newest matrix entry
+        # until they release; lift the upper bound only (php+), never the
+        # lower one.
         run: |
           echo "$HOME/.composer/vendor/bin" >> "$GITHUB_PATH"
-          composer update
+          composer update --ignore-platform-req=php+
       - name: Code Validation & Coverage
         run: composer run-script coverage
       - name: Upload coverage report folder
