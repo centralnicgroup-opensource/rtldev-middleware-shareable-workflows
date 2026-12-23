@@ -19,7 +19,7 @@ jobs:
           go-version: "${{ vars.RTLDEV_MW_CI_GOLANG_VERSION }}"
           check-latest: true
       - name: Run Go linter
-        uses: golangci/golangci-lint-action@v9.3.0
+        uses: golangci/golangci-lint-action@v10.0.0
         with:
           # This pin is coupled to RTLDEV_MW_CI_GOLANG_VERSION above, and cannot be left
           # behind it. golangci-lint embeds the go/types type checker from the Go release
